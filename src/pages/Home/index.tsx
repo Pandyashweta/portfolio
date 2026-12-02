@@ -4,31 +4,15 @@ import { ChevronLeft, ChevronRight, ArrowUpRight, ArrowDown, ArrowRight } from "
 import HanssenShell from "../../components/layout/HanssenShell";
 import SocialBento from "../../components/common/SocialBento";
 import AnimatedEyes from "../../components/common/AnimatedEyes";
-import uiuxCover from "../../assets/images/uiux-folder-cover.png";
-import codingCover from "../../assets/images/coding-folder-cover.png";
+import { allProjects } from "../../data/projects";
 import creative1 from "../../assets/images/creative/creative-1.webp";
-import creative2 from "../../assets/images/creative/creative-2.webp";
-import creative3 from "../../assets/images/creative/creative-3.webp";
+import creative2 from "../../assets/images/creative/creative-2.jpg";
 
-const workCategories = [
-  {
-    id: "developer",
-    title: "Developer",
-    image: codingCover,
-    to: "/projects?category=developer",
-  },
-  {
-    id: "uiux",
-    title: "UI/UX",
-    image: uiuxCover,
-    to: "/projects?category=uiux",
-  },
-];
+const latestProjects = allProjects.slice(0, 2);
 
 const creativeSlides = [
   { id: "creative-1", image: creative1, alt: "Creative artwork 01" },
   { id: "creative-2", image: creative2, alt: "Creative artwork 02" },
-  { id: "creative-3", image: creative3, alt: "Creative artwork 03" },
 ];
 
 export default function HomePage() {
@@ -200,24 +184,24 @@ export default function HomePage() {
         </Link>
       </div>
 
-      {/* 2-Column Category Grid (UI/UX & Developer) with Inverted Top-Left Title Cutouts */}
+      {/* 2-Column Latest Projects Grid with Inverted Top-Left Title Cutouts */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {workCategories.map((cat) => (
+        {latestProjects.map((project) => (
           <Link
-            key={cat.id}
-            to={cat.to}
+            key={project.id}
+            to={`/projects/${project.id}`}
             className="group relative aspect-[16/10] block"
           >
             {/* Inverted Top-Left Corner Title Tab */}
             <span className="hanssen-cutout-tl absolute top-0 left-0 z-20 inline-flex items-center gap-1.5 pl-2 pr-4 pt-1 pb-2 text-[15px] font-normal text-[var(--text-primary)]">
-              <span>{cat.title}</span>
+              <span>{project.title}</span>
               <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
             </span>
 
             <div className="w-full h-full rounded-2xl overflow-hidden bg-[var(--bg-card)]">
               <img
-                src={cat.image}
-                alt={cat.title}
+                src={project.image}
+                alt={project.title}
                 loading="lazy"
                 className="w-full h-full object-cover object-center transition-all duration-300 ease-out group-hover:scale-[1.03] group-hover:blur-[2px]"
               />

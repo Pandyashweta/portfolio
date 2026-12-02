@@ -1,13 +1,7 @@
-import calendarQHero from "../../assets/images/projects/calendar-q-hero.png";
-import calendarQApp from "../../assets/images/projects/calendar-q-app.png";
-import calendarQWeek from "../../assets/images/projects/calendar-q-week.png";
-import calendarQAstronomy from "../../assets/images/projects/calendar-q-astronomy.png";
-import calendarQConverter from "../../assets/images/projects/calendar-q-converter.png";
-import calendarQWidget from "../../assets/images/projects/calendar-q-widget.png";
-import flowstateHero from "../../assets/images/projects/flowstate-hero.png";
-import flowstateWorkflows from "../../assets/images/projects/flowstate-workflows.png";
-import flowstateWaitlist from "../../assets/images/projects/flowstate-waitlist.png";
-import flowstateSignin from "../../assets/images/projects/flowstate-signin.png";
+import calendarQThumbnail from "../../assets/images/projects/calendar-q-thumbnail.jpg";
+import calendarQMonth from "../../assets/images/projects/calendar-q-month.png";
+import flowstateThumbnail from "../../assets/images/projects/flowstate-thumbnail.jpg";
+import flowstateWorkspaceSignin from "../../assets/images/projects/flowstate-workspace-signin.png";
 import type { ProjectData } from "../../types";
 
 export const codingProjects: ProjectData[] = [
@@ -15,7 +9,7 @@ export const codingProjects: ProjectData[] = [
     id: "calendar-q",
     title: "calendar.q",
     category: "Developer • Universal Calendar & Time Platform",
-    image: calendarQHero,
+    image: calendarQThumbnail,
     description:
       "A local-first universal calendar, astronomy, and time platform supporting 33 world calendars, dual-timezone views, universal date conversion, focus tracking, and offline widgets.",
     year: "2026",
@@ -24,7 +18,6 @@ export const codingProjects: ProjectData[] = [
     role: "Creator & Developer",
     tags: ["Universal Calendar", "Local-First PWA", "33 World Calendars"],
     facts: [
-      { label: "Role", value: "Creator & Developer" },
       { label: "Type", value: "Personal Project" },
       { label: "Platform", value: "Web, PWA & Offline Widgets" },
       { label: "Year", value: "2026" },
@@ -39,12 +32,7 @@ export const codingProjects: ProjectData[] = [
     },
     url: "https://calander-v1.vercel.app/",
     images: [
-      calendarQHero,
-      calendarQApp,
-      calendarQWeek,
-      calendarQAstronomy,
-      calendarQConverter,
-      calendarQWidget,
+      calendarQMonth,
     ],
     resources: [
       {
@@ -57,7 +45,7 @@ export const codingProjects: ProjectData[] = [
     id: "flowstate",
     title: "FLOWSTATE",
     category: "Developer • Voice-Driven AI Automation",
-    image: flowstateHero,
+    image: flowstateThumbnail,
     description:
       "Voice-driven enterprise workflow automation that turns spoken or text instructions into runbook-grounded workflows, department-routed tasks, and 5-tier RBAC approval queues.",
     year: "2026",
@@ -66,7 +54,6 @@ export const codingProjects: ProjectData[] = [
     role: "Creator & Developer",
     tags: ["Voice AI", "Grounded RAG", "5-Tier RBAC"],
     facts: [
-      { label: "Role", value: "Creator & Developer" },
       { label: "Type", value: "Personal Project" },
       { label: "AI Engine", value: "Gemini & Grounded RAG" },
       { label: "Year", value: "2026" },
@@ -81,10 +68,8 @@ export const codingProjects: ProjectData[] = [
     },
     url: "https://flowstate-v1.vercel.app/",
     images: [
-      flowstateHero,
-      flowstateWorkflows,
-      flowstateWaitlist,
-      flowstateSignin,
+      flowstateThumbnail,
+      flowstateWorkspaceSignin,
     ],
     resources: [
       {

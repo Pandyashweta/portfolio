@@ -1,3 +1,7 @@
+/**
+ * Root application router.
+ * Maps public portfolio pages, project detail views, and the /resume PDF redirect.
+ */
 import { useEffect } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
