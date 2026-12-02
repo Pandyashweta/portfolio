@@ -240,6 +240,25 @@ export default function StandardView({ project }: StandardViewProps) {
 
         {/* Narrative Bento Cards */}
         <div className="flex flex-col gap-3">
+          {project.features && project.features.length > 0 && (
+            <section className="rounded-2xl bg-[var(--bg-card)] p-6 space-y-3">
+              <h2 className="text-[18px] font-medium text-[var(--text-primary)]">
+                Key Features
+              </h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {project.features.map((feature, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-center gap-2.5 text-[15px] text-[var(--text-secondary)]"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <section className="rounded-2xl bg-[var(--bg-card)] p-6 space-y-2">
             <h2 className="text-[18px] font-medium text-[var(--text-primary)]">
               The Challenge

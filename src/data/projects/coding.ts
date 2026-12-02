@@ -1,13 +1,8 @@
+import calendarQThumbnail from "../../assets/images/projects/calendar-q-thumbnail.jpg";
 import calendarQHero from "../../assets/images/projects/calendar-q-hero.png";
-import calendarQApp from "../../assets/images/projects/calendar-q-app.png";
-import calendarQWeek from "../../assets/images/projects/calendar-q-week.png";
-import calendarQAstronomy from "../../assets/images/projects/calendar-q-astronomy.png";
-import calendarQConverter from "../../assets/images/projects/calendar-q-converter.png";
-import calendarQWidget from "../../assets/images/projects/calendar-q-widget.png";
-import flowstateHero from "../../assets/images/projects/flowstate-hero.png";
-import flowstateWorkflows from "../../assets/images/projects/flowstate-workflows.png";
-import flowstateWaitlist from "../../assets/images/projects/flowstate-waitlist.png";
-import flowstateSignin from "../../assets/images/projects/flowstate-signin.png";
+import calendarQMonth from "../../assets/images/projects/calendar-q-month.png";
+import flowstateThumbnail from "../../assets/images/projects/flowstate-thumbnail.jpg";
+import flowstateWorkspaceSignin from "../../assets/images/projects/flowstate-workspace-signin.png";
 import type { ProjectData } from "../../types";
 
 export const codingProjects: ProjectData[] = [
@@ -15,36 +10,41 @@ export const codingProjects: ProjectData[] = [
     id: "calendar-q",
     title: "calendar.q",
     category: "Developer • Universal Calendar & Time Platform",
-    image: calendarQHero,
+    image: calendarQThumbnail,
     description:
-      "A local-first universal calendar, astronomy, and time platform supporting 33 world calendars, dual-timezone views, universal date conversion, focus tracking, and offline widgets.",
+      "A local-first universal calendar platform supporting 18 world calendar systems, custom calendar layers, agenda & task management, a focus timer, availability slot sharing, dark & light themes, and offline support.",
     year: "2026",
     client: "Personal Project",
     duration: "Personal Build",
     role: "Creator & Developer",
-    tags: ["Universal Calendar", "Local-First PWA", "33 World Calendars"],
+    tags: ["Universal Calendar", "18 World Calendars", "Offline-First"],
     facts: [
-      { label: "Role", value: "Creator & Developer" },
       { label: "Type", value: "Personal Project" },
-      { label: "Platform", value: "Web, PWA & Offline Widgets" },
+      { label: "Platform", value: "Web & Offline-First" },
       { label: "Year", value: "2026" },
+    ],
+    features: [
+      "18 World Calendar Systems",
+      "Custom Calendar Layers",
+      "Agenda & Task Management",
+      "Focus Timer",
+      "Availability Slot Sharing",
+      "Dark & Light Themes",
+      "Offline Support",
     ],
     story: {
       challenge:
-        "Most calendar apps force either a stripped-down Gregorian grid or cluttered multi-calendar feeds where regional, traditional, and astronomical dates collide and overwhelm daily planning.",
+        "Most calendar apps lack support for multiple calendar systems, regional festivals, and traditional calendars in one place.",
       approach:
-        "Built a local-first calendar engine that opens straight to a clean full-month view with regional holidays, while letting users toggle any of 33 world calendars (Gujarati Vikram Samvat, Hindu Panchang, Hijri, Hebrew, Chinese, ISO Week, and more) alongside dual-timezone views, a universal date converter, Astronomy & Celestial Almanac, weather, world clocks, and a focus timer.",
+        "Built a universal calendar platform supporting 18 world calendar systems, Gujarati Panchang, regional holidays, event management, tasks, focus timer, and availability sharing.",
       results:
-        "Shipped a privacy-first universal calendar across 21 interface languages with on-device storage, .ics import/export, keyboard shortcuts, optional Google Calendar sync, and installable desktop/mobile PWAs with 2×2, 4×2, and 4×4 offline widgets.",
+        "Created a fast, privacy-focused calendar with offline support, persistent data storage, custom calendar layers, and dark/light themes.",
     },
     url: "https://calander-v1.vercel.app/",
     images: [
+      calendarQThumbnail,
       calendarQHero,
-      calendarQApp,
-      calendarQWeek,
-      calendarQAstronomy,
-      calendarQConverter,
-      calendarQWidget,
+      calendarQMonth,
     ],
     resources: [
       {
@@ -57,7 +57,7 @@ export const codingProjects: ProjectData[] = [
     id: "flowstate",
     title: "FLOWSTATE",
     category: "Developer • Voice-Driven AI Automation",
-    image: flowstateHero,
+    image: flowstateThumbnail,
     description:
       "Voice-driven enterprise workflow automation that turns spoken or text instructions into runbook-grounded workflows, department-routed tasks, and 5-tier RBAC approval queues.",
     year: "2026",
@@ -66,7 +66,6 @@ export const codingProjects: ProjectData[] = [
     role: "Creator & Developer",
     tags: ["Voice AI", "Grounded RAG", "5-Tier RBAC"],
     facts: [
-      { label: "Role", value: "Creator & Developer" },
       { label: "Type", value: "Personal Project" },
       { label: "AI Engine", value: "Gemini & Grounded RAG" },
       { label: "Year", value: "2026" },
@@ -81,10 +80,8 @@ export const codingProjects: ProjectData[] = [
     },
     url: "https://flowstate-v1.vercel.app/",
     images: [
-      flowstateHero,
-      flowstateWorkflows,
-      flowstateWaitlist,
-      flowstateSignin,
+      flowstateThumbnail,
+      flowstateWorkspaceSignin,
     ],
     resources: [
       {
