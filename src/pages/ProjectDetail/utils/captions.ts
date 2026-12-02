@@ -18,6 +18,7 @@ export function getImageCaption(projectId: string, src: string, idx: number): st
   if (lowerSrc.includes("subscribe")) return "Subscribe & Error";
 
   // Developer Projects captions
+  if (lowerSrc.includes("calendar-q-hero")) return "Hero & Overview";
   if (lowerSrc.includes("calendar-q-month")) return "Universal Month View";
   if (lowerSrc.includes("flowstate-workspace-signin")) return "Workspace Sign-In";
 

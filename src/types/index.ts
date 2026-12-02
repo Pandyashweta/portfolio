@@ -27,6 +27,7 @@ export interface ProjectData {
   role: string;
   tags: string[];
   facts: ProjectFact[];
+  features?: string[];
   story: ProjectStory;
   images: string[];
   resources?: ProjectResource[];
