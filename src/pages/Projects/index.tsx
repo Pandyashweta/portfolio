@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import { Link, useNavigate, useSearchParams, useParams } from "react-router-dom";
-import { ArrowUpRight, ExternalLink } from "lucide-react";
-import HanssenShell from "../../components/layout/HanssenShell";
-import SocialBento from "../../components/common/SocialBento";
+import { ArrowLeft, ArrowUpRight, Calendar, ExternalLink } from "lucide-react";
+import ResumxSidebar, { ResumxSocialRow } from "../../components/resumx/ResumxSidebar";
+import ThemeToggle from "../../components/common/ThemeToggle";
 import { figmaProjects, codingProjects } from "../../data/projects";
 import type { ProjectData } from "../../types";
 
@@ -20,124 +20,11 @@ export default function ProjectsPage() {
       : null;
 
   useEffect(() => {
-    document.title = "Work";
-  }, []);
-
-  const orderedAllProjects = [...codingProjects, ...figmaProjects];
-
-  const visibleProjects =
-    activeCategory === "uiux"
-      ? figmaProjects
-      : activeCategory === "coding"
-      ? codingProjects
-      : orderedAllProjects;
-
-  const [activeProject, setActiveProject] = useState<ProjectData>(
-    visibleProjects[0] || orderedAllProjects[0]
-  );
-
-  useEffect(() => {
-    setActiveProject(visibleProjects[0] || orderedAllProjects[0]);
+    document.title = "Projects | Shweta Pandya";
     if (typeof window !== "undefined") {
       window.scrollTo(0, 0);
     }
   }, [activeCategory]);
-
-  const leftPanel = (
-    <div className="relative w-full h-full bg-[var(--bg-card)] rounded-2xl flex flex-col justify-between gap-5 p-5 sm:p-6 pt-14 sm:pt-16 pb-12">
-      {/* Clean 16:10 Image — Edge-to-Edge, No Padding or Extra Shades */}
-      <Link
-        to={`/projects/${activeProject.id}`}
-        className="group relative w-full aspect-[16/10] rounded-xl overflow-hidden block shrink-0"
-      >
-        <img
-          src={activeProject.image}
-          alt={activeProject.title}
-          className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.02]"
-        />
-      </Link>
-
-      {/* Rich Project Text & Details Filling Remaining Space */}
-      <div className="flex-1 flex flex-col justify-between gap-4 min-h-0">
-        <div className="space-y-2.5">
-          <div className="flex items-center justify-between gap-2 text-[13px] text-[var(--text-muted)]">
-            <span>{activeProject.category}</span>
-            <span>{activeProject.year || "2026"}</span>
-          </div>
-
-          <h2 className="text-[22px] sm:text-[26px] font-medium tracking-tight text-[var(--text-primary)] leading-tight">
-            {activeProject.title}
-          </h2>
-
-          {activeProject.description && (
-            <p className="text-[14px] sm:text-[15px] leading-[1.6] text-[var(--text-secondary)]">
-              {activeProject.description}
-            </p>
-          )}
-
-          {activeProject.story?.approach && (
-            <p className="text-[13px] sm:text-[14px] leading-[1.55] text-[var(--text-muted)] line-clamp-3">
-              {activeProject.story.approach}
-            </p>
-          )}
-
-          {activeProject.tags && activeProject.tags.length > 0 && (
-            <div className="flex flex-wrap gap-x-3.5 gap-y-1 pt-1">
-              {activeProject.tags.map((tag, idx) => (
-                <span
-                  key={idx}
-                  className="text-[13px] text-[var(--text-muted)]"
-                >
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2.5 pt-1 shrink-0">
-          <Link
-            to={`/projects/${activeProject.id}`}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] px-4 py-2 text-[14px] font-medium hover:opacity-90 transition-opacity"
-          >
-            <span>View Project</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </Link>
-
-          {activeProject.url && (
-            <a
-              href={activeProject.url}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--bg-primary)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-color)] px-4 py-2 text-[14px] font-normal text-[var(--text-primary)] transition-colors"
-            >
-              <span>
-                {activeProject.url.includes("figma")
-                  ? "Figma"
-                  : activeProject.url.includes("github")
-                  ? "GitHub"
-                  : "Live Site"}
-              </span>
-              <ExternalLink className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
-            </a>
-          )}
-
-          {activeProject.resources?.map((res, idx) => (
-            <a
-              key={idx}
-              href={res.url}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--bg-primary)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-color)] px-4 py-2 text-[14px] font-normal text-[var(--text-primary)] transition-colors"
-            >
-              <span>{res.label}</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
 
   const filters = [
     { id: null, label: "All", path: "/projects" },
@@ -145,115 +32,160 @@ export default function ProjectsPage() {
     { id: "uiux", label: "UI/UX", path: "/projects?category=uiux" },
   ] as const;
 
-  const bottomRightLabel =
-    activeCategory === "uiux"
-      ? "UI/UX"
-      : activeCategory === "coding"
-      ? "Developer"
-      : "All Work";
-
-  const renderRow = (project: ProjectData) => {
-    const isSelected = activeProject.id === project.id;
-    const subtitle = project.category.includes("•")
-      ? project.category.split("•")[1].trim()
-      : project.category;
-
+  const renderCard = (project: ProjectData) => {
     return (
-      <Link
+      <div
         key={project.id}
-        to={`/projects/${project.id}`}
-        onMouseEnter={() => setActiveProject(project)}
-        onFocus={() => setActiveProject(project)}
-        className={`group flex items-center justify-between gap-4 px-5 py-4 transition-colors ${
-          isSelected ? "bg-[var(--bg-card-hover)]" : "hover:bg-[var(--bg-card-hover)]"
-        }`}
+        className="group flex flex-col rounded-[16px] p-1 border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] transition-all duration-300"
       >
-        <div className="flex items-center gap-3 min-w-0">
-          <span
-            className={`w-1.5 h-1.5 rounded-full shrink-0 transition-opacity ${
-              isSelected ? "bg-[var(--text-primary)] opacity-100" : "opacity-0"
-            }`}
+        <Link
+          to={`/projects/${project.id}`}
+          className="block w-full aspect-[16/10] rounded-[12px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+          style={{ boxShadow: "0px 4px 28px 0px rgba(0, 0, 0, 0.05)" }}
+        >
+          <img
+            src={project.image}
+            alt={project.title}
+            loading="lazy"
+            className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
           />
-          <div className="min-w-0">
-            <h3 className="text-[16px] font-medium text-[var(--text-primary)] truncate">
-              {project.title}
-            </h3>
-            <p className="text-[13px] text-[var(--text-secondary)] truncate">
-              {subtitle}
-            </p>
+        </Link>
+
+        <div className="p-3.5 flex-1 flex flex-col justify-between gap-3">
+          <div>
+            <Link
+              to={`/projects/${project.id}`}
+              className="inline-flex items-center gap-1.5 text-[15px] font-medium leading-[1.4] text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition-colors"
+            >
+              <span>{project.title}</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[var(--text-secondary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+            </Link>
+
+            {project.description && (
+              <p className="mt-1.5 text-[13px] leading-[1.5] text-[var(--text-secondary)] line-clamp-2">
+                {project.description}
+              </p>
+            )}
+          </div>
+
+          <div className="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border-color)]">
+            {project.year ? (
+              <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--text-secondary)]">
+                <Calendar className="w-3.5 h-3.5 shrink-0" strokeWidth={1.6} />
+                <span>{project.year}</span>
+              </span>
+            ) : (
+              <span />
+            )}
+
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[12px] text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition-colors"
+              >
+                <span>
+                  {project.url.includes("figma")
+                    ? "Figma"
+                    : project.url.includes("github")
+                    ? "GitHub"
+                    : "Live"}
+                </span>
+                <ExternalLink className="w-3 h-3" />
+              </a>
+            )}
           </div>
         </div>
-
-        <div className="flex items-center gap-3 shrink-0">
-          <span className="text-[13px] text-[var(--text-muted)]">
-            {project.year || "2026"}
-          </span>
-          <ArrowUpRight className="w-4 h-4 text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-        </div>
-      </Link>
+      </div>
     );
   };
 
   return (
-    <HanssenShell
-      leftPanel={leftPanel}
-      bottomRightLabel={bottomRightLabel}
-      fullHeightLeft={true}
-    >
-      {/* Clean Work Header & Segmented Filter */}
-      <div className="rounded-2xl bg-[var(--bg-card)] px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <h1 className="text-[22px] sm:text-[24px] font-medium tracking-tight text-[var(--text-primary)]">
-          Work
-        </h1>
-
-        <div className="inline-flex items-center gap-1 rounded-xl bg-[var(--bg-primary)] border border-[var(--border-color)] p-1 self-start sm:self-auto">
-          {filters.map((f) => {
-            const active = activeCategory === f.id;
-            return (
-              <button
-                key={f.label}
-                type="button"
-                onClick={() => navigate(f.path)}
-                className={`whitespace-nowrap px-3.5 py-1.5 rounded-lg text-[13px] font-medium transition-colors cursor-pointer ${
-                  active
-                    ? "bg-[var(--text-primary)] text-[var(--bg-primary)]"
-                    : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                }`}
-              >
-                {f.label}
-              </button>
-            );
-          })}
-        </div>
+    <div className="min-h-screen w-full min-[1200px]:pl-[420px]">
+      <div className="fixed top-6 right-6 z-40">
+        <ThemeToggle />
       </div>
 
-      {/* Grouped Clean Project Lists (Developer first, then UI/UX) */}
-      {(activeCategory === null || activeCategory === "coding") && (
-        <div className="flex flex-col gap-2 pt-1">
-          <span className="px-2 text-[13px] font-medium text-[var(--text-muted)]">
-            Developer • Personal
-          </span>
-          <div className="rounded-2xl bg-[var(--bg-card)] overflow-hidden divide-y divide-[var(--border-color)]">
-            {codingProjects.map(renderRow)}
-          </div>
-        </div>
-      )}
+      <ResumxSidebar />
 
-      {(activeCategory === null || activeCategory === "uiux") && (
-        <div className="flex flex-col gap-2 pt-1">
-          <span className="px-2 text-[13px] font-medium text-[var(--text-muted)]">
-            UI/UX
-          </span>
-          <div className="rounded-2xl bg-[var(--bg-card)] overflow-hidden divide-y divide-[var(--border-color)]">
-            {figmaProjects.map(renderRow)}
+      <main
+        id="main-content"
+        className="w-full flex flex-col gap-10 px-4 pb-12 sm:px-6 min-[1200px]:px-12 min-[1200px]:pt-10 min-[1200px]:pb-10"
+      >
+        {/* Top Header & Category Filter */}
+        <section className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto flex flex-col gap-5">
+          <div className="flex items-center justify-between">
+            <Link
+              to="/"
+              className="inline-flex items-center gap-1.5 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-300"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>Home</span>
+            </Link>
           </div>
-        </div>
-      )}
 
-      {/* Bottom Socials & Contact */}
-      <div className="pt-2">
-        <SocialBento layout="grid" />
-      </div>
-    </HanssenShell>
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <h1 className="text-[20px] min-[1200px]:text-[24px] font-medium leading-[1.4] tracking-[0.01em] text-[var(--text-primary)]">
+              Projects
+            </h1>
+
+            <div className="inline-flex items-center gap-1.5 self-start sm:self-auto">
+              {filters.map((f) => {
+                const active = activeCategory === f.id;
+                return (
+                  <button
+                    key={f.label}
+                    type="button"
+                    onClick={() => navigate(f.path)}
+                    className={`whitespace-nowrap px-3.5 py-1.5 rounded-full text-[13px] border transition-colors cursor-pointer ${
+                      active
+                        ? "bg-[var(--text-primary)] text-[var(--bg-primary)] border-[var(--text-primary)] font-medium"
+                        : "bg-transparent text-[var(--text-secondary)] border-[var(--border-color)] hover:border-[var(--border-hover)] hover:text-[var(--text-primary)]"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Developer Projects */}
+        {(activeCategory === null || activeCategory === "coding") && (
+          <section className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto flex flex-col gap-3">
+            <h2 className="text-[12px] font-normal leading-[1.4] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
+              Developer • Personal
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {codingProjects.map(renderCard)}
+            </div>
+          </section>
+        )}
+
+        {/* UI/UX Projects */}
+        {(activeCategory === null || activeCategory === "uiux") && (
+          <section className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto flex flex-col gap-3">
+            <h2 className="text-[12px] font-normal leading-[1.4] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
+              UI/UX Design
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {figmaProjects.map(renderCard)}
+            </div>
+          </section>
+        )}
+
+        {/* Footer */}
+        <footer className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto py-1 text-[14px] leading-[1.5] text-[var(--text-secondary)]">
+          <p>&copy; {new Date().getFullYear()} Shweta Pandya</p>
+        </footer>
+
+        {/* Mobile & Tablet Bottom Social Row */}
+        <div className="w-full max-w-[540px] mx-auto pt-2 min-[1200px]:hidden">
+          <ResumxSocialRow />
+        </div>
+      </main>
+    </div>
   );
 }

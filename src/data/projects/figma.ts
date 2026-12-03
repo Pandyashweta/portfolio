@@ -71,12 +71,7 @@ export const figmaProjects: ProjectData[] = [
     duration: "1 Week",
     role: "Lead UI/UX Designer",
     tags: ["Luxury E-Commerce", "UI/UX Design", "Figma"],
-    facts: [
-      { label: "Role", value: "Lead UI/UX Designer" },
-      { label: "Timeline", value: "1 Week" },
-      { label: "Client", value: "Design Exploration" },
-      { label: "Deliverables", value: "Figma Prototype & Mockups" },
-    ],
+    facts: [],
     story: {
       challenge:
         "Shoppers buying luxury fragrance online cannot smell the perfume through the screen. Most fragrance websites compensate with sterile layouts and clunky product filter lists that strip the magic away from scent exploration. The goal was to build a digital boutique where fragrance notes, bottle craftsmanship, and olfactory mood feel alive and effortlessly navigable.",

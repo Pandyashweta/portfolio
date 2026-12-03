@@ -18,11 +18,7 @@ export const codingProjects: ProjectData[] = [
     duration: "Personal Build",
     role: "Creator & Developer",
     tags: ["Universal Calendar", "18 World Calendars", "Offline-First"],
-    facts: [
-      { label: "Type", value: "Personal Project" },
-      { label: "Platform", value: "Web & Offline-First" },
-      { label: "Year", value: "2026" },
-    ],
+    facts: [],
     features: [
       "18 World Calendar Systems",
       "Custom Calendar Layers",
@@ -65,11 +61,7 @@ export const codingProjects: ProjectData[] = [
     duration: "Personal Build",
     role: "Creator & Developer",
     tags: ["Voice AI", "Grounded RAG", "5-Tier RBAC"],
-    facts: [
-      { label: "Type", value: "Personal Project" },
-      { label: "AI Engine", value: "Gemini & Grounded RAG" },
-      { label: "Year", value: "2026" },
-    ],
+    facts: [],
     story: {
       challenge:
         "Operations teams lose hours translating spoken decisions and scattered SOPs into manual tickets, policy checks, and follow-up pings—while ungrounded AI tools lack tenant isolation, policy citations, and human authorization gates.",

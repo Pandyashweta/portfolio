@@ -1,11 +1,17 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, ArrowUpRight, ExternalLink, X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
+import {
+  ArrowLeft,
+  ExternalLink,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  Maximize2,
+} from "lucide-react";
 import type { ProjectData } from "../../../types";
-import { allProjects } from "../../../data/projects";
 import { getImageCaption } from "../utils/captions";
-import HanssenShell from "../../../components/layout/HanssenShell";
-import SocialBento from "../../../components/common/SocialBento";
+import ResumxSidebar, { ResumxSocialRow } from "../../../components/resumx/ResumxSidebar";
+import ThemeToggle from "../../../components/common/ThemeToggle";
 
 interface StandardViewProps {
   project: ProjectData;
@@ -13,7 +19,7 @@ interface StandardViewProps {
 
 export default function StandardView({ project }: StandardViewProps) {
   useEffect(() => {
-    document.title = project.title;
+    document.title = `${project.title} | Shweta Pandya`;
   }, [project.title]);
 
   const tags = project.tags || [
@@ -28,12 +34,12 @@ export default function StandardView({ project }: StandardViewProps) {
     { label: "Year", value: project.year || "2026" },
   ];
 
-  const challengeText = project.story.challenge;
-  const resultsText = project.story.results;
-  const approachText = project.story.approach;
+  const { challenge: challengeText, approach: approachText, results: resultsText } =
+    project.story;
 
   const galleryImages =
     project.images.length > 0 ? project.images : [project.image];
+  const screenImages = galleryImages.slice(1);
 
   const isFigma =
     project.category.toLowerCase().includes("figma") ||
@@ -42,11 +48,15 @@ export default function StandardView({ project }: StandardViewProps) {
     ? "/projects?category=uiux"
     : "/projects?category=developer";
 
-  const otherProjects = allProjects.filter((p) => p.id !== project.id);
-  const nextProject = otherProjects[0];
-
-  // Lightbox Modal State
   const [selectedImageIndex, setSelectedImageIndex] = useState<number | null>(null);
+  const screensRef = useRef<HTMLDivElement | null>(null);
+
+  const scrollScreens = (direction: "prev" | "next") => {
+    const el = screensRef.current;
+    if (!el) return;
+    const offset = direction === "next" ? 476 : -476;
+    el.scrollBy({ left: offset, behavior: "smooth" });
+  };
 
   const handleCloseModal = useCallback(() => {
     setSelectedImageIndex(null);
@@ -91,167 +101,152 @@ export default function StandardView({ project }: StandardViewProps) {
     };
   }, [selectedImageIndex, handleCloseModal, handlePrevImage, handleNextImage]);
 
-  const leftPanel = (
-    <div className="relative w-full h-full group flex items-center justify-center bg-[var(--bg-card)]">
-      <img
-        src={project.image}
-        alt={project.title}
-        className="w-full h-full object-cover object-center"
-      />
-      <button
-        type="button"
-        onClick={() => setSelectedImageIndex(0)}
-        className="absolute bottom-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-lg bg-black/35 hover:bg-black/55 backdrop-blur-md border border-white/15 px-3.5 py-2 text-[14px] font-medium text-white transition-colors cursor-pointer"
-      >
-        <Maximize2 className="w-3.5 h-3.5" />
-        <span>Expand</span>
-      </button>
-    </div>
-  );
-
-  const screenImages = galleryImages.slice(1);
-
-  const leftGallery = screenImages.length > 0 && (
-    <div className="flex flex-col gap-3">
-      {screenImages.map((imgSrc, idx) => {
-        const realIdx = idx + 1;
-        const caption = getImageCaption(project.id, imgSrc, realIdx);
-        return (
-          <button
-            key={realIdx}
-            type="button"
-            onClick={() => setSelectedImageIndex(realIdx)}
-            className="group relative w-full aspect-[16/10] block cursor-pointer text-left"
-          >
-            <span className="hanssen-cutout-tl absolute top-0 left-0 z-20 inline-flex items-center gap-1.5 pl-2 pr-4 pt-1 pb-2 text-[14px] font-normal text-[var(--text-primary)]">
-              <span>{caption}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-0.5 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" />
-            </span>
-
-            <div className="w-full h-full rounded-2xl overflow-hidden bg-[var(--bg-card)]">
-              <img
-                src={imgSrc}
-                alt={caption}
-                loading="lazy"
-                className="w-full h-full object-cover object-top transition-all duration-300 ease-out group-hover:scale-[1.02] group-hover:blur-[1.5px]"
-              />
-            </div>
-          </button>
-        );
-      })}
-    </div>
-  );
+  const storySections = [
+    { label: "The Challenge", text: challengeText },
+    { label: "The Approach", text: approachText },
+    { label: "The Results", text: resultsText },
+  ].filter((s) => Boolean(s.text));
 
   return (
     <>
-      <HanssenShell
-        leftPanel={leftPanel}
-        bottomRightLabel={project.title}
-        stickyLeft={false}
-        fullHeightLeft={false}
-        splitScroll={true}
-        leftExtra={leftGallery}
-      >
-        {/* Title, Description, Tags & Resource Links Card */}
-        <div className="rounded-2xl bg-[var(--bg-card)] p-6 sm:p-8 space-y-5">
-          <div className="flex items-center justify-between gap-4">
-            <Link
-              to={backCategoryUrl}
-              className="inline-flex items-center gap-1.5 text-[14px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              <span>All Work</span>
-            </Link>
-            <span className="text-[13px] text-[var(--text-muted)]">
-              {project.category}
-            </span>
-          </div>
+      <div className="min-h-screen w-full min-[1200px]:pl-[420px]">
+        <div className="fixed top-6 right-6 z-40">
+          <ThemeToggle />
+        </div>
 
-          <div>
-            <h1 className="text-[26px] sm:text-[32px] font-medium tracking-tight leading-[1.15] text-[var(--text-primary)]">
-              {project.title}
-            </h1>
-            <p className="mt-3 text-[15px] sm:text-[16px] leading-[1.6] text-[var(--text-secondary)]">
-              {project.description}
-            </p>
-          </div>
+        <ResumxSidebar />
 
-          <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-            {tags.map((tag, idx) => (
-              <span
-                key={idx}
-                className="text-[13px] text-[var(--text-secondary)]"
+        <main
+          id="main-content"
+          className="w-full flex flex-col gap-10 px-4 pb-12 sm:px-6 min-[1200px]:px-12 min-[1200px]:pt-10 min-[1200px]:pb-10"
+        >
+          {/* Breadcrumb + Header */}
+          <section className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto flex flex-col gap-5">
+            <div>
+              <Link
+                to={backCategoryUrl}
+                className="inline-flex items-center gap-1.5 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors duration-300"
               >
-                #{tag}
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>All Work</span>
+              </Link>
+            </div>
+
+            <div className="flex flex-col gap-2">
+              <span className="text-[12px] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
+                {project.category}
               </span>
-            ))}
-          </div>
+              <h1 className="text-[22px] sm:text-[26px] font-medium leading-[1.3] tracking-[0.01em] text-[var(--text-primary)]">
+                {project.title}
+              </h1>
+              <p className="text-[14px] min-[1200px]:text-[15px] leading-[1.6] text-[var(--text-primary)] mt-1">
+                {project.description}
+              </p>
+            </div>
 
-          {(project.url || (project.resources && project.resources.length > 0)) && (
-            <div className="flex flex-wrap gap-2.5 pt-1">
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--text-primary)] text-[var(--bg-primary)] px-4 py-2.5 text-[14px] font-medium hover:opacity-90 transition-opacity"
+            {/* Tags */}
+            <div className="flex flex-wrap gap-[6px]">
+              {tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center rounded-full border border-[var(--border-color)] px-[10px] py-[4px] text-[13px] text-[var(--text-secondary)]"
                 >
-                  <span>
-                    {project.url.includes("figma")
-                      ? "Figma File"
-                      : project.url.includes("github")
-                      ? "GitHub Repo"
-                      : "Live Site"}
-                  </span>
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
-              )}
-
-              {project.resources?.map((res, rIdx) => (
-                <a
-                  key={rIdx}
-                  href={res.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-[var(--bg-primary)] hover:bg-[var(--bg-card-hover)] border border-[var(--border-color)] px-4 py-2.5 text-[14px] font-normal text-[var(--text-primary)] transition-colors"
-                >
-                  <span>{res.label}</span>
-                  <ExternalLink className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
-                </a>
+                  {tag}
+                </span>
               ))}
             </div>
-          )}
-        </div>
 
-        {/* 4 Stacked Metadata Rows (Hanssen /work/beige style) */}
-        <div className="flex flex-col gap-3">
-          {facts.slice(0, 4).map((fact, idx) => (
-            <div
-              key={idx}
-              className="rounded-xl bg-[var(--bg-card)] px-5 py-3.5 flex items-center justify-between gap-4 text-[15px]"
-            >
-              <span className="text-[var(--text-secondary)]">{fact.label}</span>
-              <span className="font-medium text-[var(--text-primary)] text-right">
-                {fact.value}
-              </span>
+            {/* Action Links */}
+            {(project.url || (project.resources && project.resources.length > 0)) && (
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-[var(--text-primary)] text-[var(--bg-primary)] px-4 py-2 text-[13px] font-medium hover:opacity-90 transition-opacity"
+                  >
+                    <span>
+                      {project.url.includes("figma")
+                        ? "Figma"
+                        : project.url.includes("github")
+                        ? "GitHub"
+                        : "Live Site"}
+                    </span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
+
+                {project.resources?.map((res, idx) => (
+                  <a
+                    key={idx}
+                    href={res.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] px-4 py-2 text-[13px] text-[var(--text-primary)] transition-colors"
+                  >
+                    <span>{res.label}</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
+                  </a>
+                ))}
+              </div>
+            )}
+          </section>
+
+          {/* Hero Preview Image */}
+          <section className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto">
+            <div className="relative rounded-[16px] p-1 border border-[var(--border-color)] bg-[var(--bg-card)]">
+              <div
+                className="relative w-full aspect-[16/10] rounded-[12px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+                style={{ boxShadow: "0px 4px 28px 0px rgba(0, 0, 0, 0.05)" }}
+              >
+                <img
+                  src={project.image}
+                  alt={project.title}
+                  className="w-full h-full object-cover object-center"
+                />
+                <button
+                  type="button"
+                  onClick={() => setSelectedImageIndex(0)}
+                  className="absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full bg-black/55 hover:bg-black/75 backdrop-blur-md border border-white/15 px-3 py-1.5 text-[12px] font-medium text-white transition-colors cursor-pointer"
+                >
+                  <Maximize2 className="w-3 h-3" />
+                  <span>Expand</span>
+                </button>
+              </div>
             </div>
-          ))}
-        </div>
+          </section>
 
-        {/* Narrative Bento Cards */}
-        <div className="flex flex-col gap-3">
+          {/* Key Facts (Resumx key-value divider rows) */}
+          {facts.length > 0 && (
+            <section className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto flex flex-col gap-3">
+              <h2 className="text-[12px] font-normal leading-[1.4] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
+                Details
+              </h2>
+              <div className="flex flex-col">
+                {facts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="flex items-center justify-between py-2.5 border-b border-[var(--border-color)] text-[14px] min-[1200px]:text-[15px] leading-[1.5]"
+                  >
+                    <span className="text-[var(--text-secondary)]">{fact.label}</span>
+                    <span className="text-[var(--text-primary)]">{fact.value}</span>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* Key Features */}
           {project.features && project.features.length > 0 && (
-            <section className="rounded-2xl bg-[var(--bg-card)] p-6 space-y-3">
-              <h2 className="text-[18px] font-medium text-[var(--text-primary)]">
+            <section className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto flex flex-col gap-3">
+              <h2 className="text-[12px] font-normal leading-[1.4] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
                 Key Features
               </h2>
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                {project.features.map((feature, idx) => (
-                  <li
-                    key={idx}
-                    className="flex items-center gap-2.5 text-[15px] text-[var(--text-secondary)]"
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-primary)] shrink-0" />
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-[14px] min-[1200px]:text-[15px] leading-[1.5] text-[var(--text-primary)]">
+                {project.features.map((feature) => (
+                  <li key={feature} className="flex items-center gap-2.5">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[var(--text-secondary)] shrink-0" />
                     <span>{feature}</span>
                   </li>
                 ))}
@@ -259,147 +254,153 @@ export default function StandardView({ project }: StandardViewProps) {
             </section>
           )}
 
-          <section className="rounded-2xl bg-[var(--bg-card)] p-6 space-y-2">
-            <h2 className="text-[18px] font-medium text-[var(--text-primary)]">
-              The Challenge
-            </h2>
-            <p className="text-[15px] leading-[1.65] text-[var(--text-secondary)]">
-              {challengeText}
-            </p>
-          </section>
-
-          <section className="rounded-2xl bg-[var(--bg-card)] p-6 space-y-2">
-            <h2 className="text-[18px] font-medium text-[var(--text-primary)]">
-              My Approach
-            </h2>
-            <p className="text-[15px] leading-[1.65] text-[var(--text-secondary)]">
-              {approachText}
-            </p>
-          </section>
-
-          <section className="rounded-2xl bg-[var(--bg-card)] p-6 space-y-2">
-            <h2 className="text-[18px] font-medium text-[var(--text-primary)]">
-              The Results
-            </h2>
-            <p className="text-[15px] leading-[1.65] text-[var(--text-secondary)]">
-              {resultsText}
-            </p>
-          </section>
-        </div>
-
-        {/* Next Project Card */}
-        {nextProject && (
-          <Link
-            to={`/projects/${nextProject.id}`}
-            className="group rounded-2xl bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] border border-transparent hover:border-[var(--border-color)] p-5 flex items-center justify-between gap-4 transition-all duration-200"
-          >
-            <div className="flex items-center gap-4 min-w-0">
-              <img
-                src={nextProject.image}
-                alt={nextProject.title}
-                loading="lazy"
-                className="w-16 h-12 rounded-lg object-cover object-top border border-[var(--border-color)] shrink-0"
-              />
-              <div className="min-w-0">
-                <span className="text-[13px] text-[var(--text-muted)]">Next Project</span>
-                <p className="text-[16px] sm:text-[18px] font-medium text-[var(--text-primary)] truncate">
-                  {nextProject.title}
-                </p>
+          {/* Story: Challenge, Approach, Results */}
+          {storySections.length > 0 && (
+            <section className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto flex flex-col gap-4">
+              <h2 className="text-[12px] font-normal leading-[1.4] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
+                Overview
+              </h2>
+              <div className="flex flex-col gap-6">
+                {storySections.map((section) => (
+                  <div key={section.label} className="flex flex-col gap-1.5">
+                    <h3 className="text-[14px] min-[1200px]:text-[15px] font-medium text-[var(--text-primary)]">
+                      {section.label}
+                    </h3>
+                    <p className="text-[14px] min-[1200px]:text-[15px] leading-[1.6] text-[var(--text-secondary)]">
+                      {section.text}
+                    </p>
+                  </div>
+                ))}
               </div>
-            </div>
+            </section>
+          )}
 
-            <span className="inline-flex items-center gap-1.5 text-[14px] text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] shrink-0">
-              <span>View Project</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
-            </span>
-          </Link>
-        )}
+          {/* Screens / Horizontal Scrolling Gallery */}
+          {screenImages.length > 0 && (
+            <section className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <h2 className="text-[12px] font-normal leading-[1.4] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
+                  Screens
+                </h2>
+                {screenImages.length > 1 && (
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      type="button"
+                      onClick={() => scrollScreens("prev")}
+                      aria-label="Scroll screens left"
+                      className="w-7 h-7 rounded-full border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] text-[var(--text-primary)] flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ChevronLeft className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => scrollScreens("next")}
+                      aria-label="Scroll screens right"
+                      className="w-7 h-7 rounded-full border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] text-[var(--text-primary)] flex items-center justify-center transition-colors cursor-pointer"
+                    >
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                )}
+              </div>
 
-        {/* Bottom Socials & Contact */}
-        <SocialBento layout="grid" />
-      </HanssenShell>
+              <div
+                ref={screensRef}
+                className="flex flex-row flex-nowrap gap-4 overflow-x-auto pb-2 snap-x snap-mandatory"
+              >
+                {screenImages.map((imgSrc, idx) => {
+                  const realIdx = idx + 1;
+                  const caption = getImageCaption(project.id, imgSrc, realIdx);
+                  return (
+                    <button
+                      key={realIdx}
+                      type="button"
+                      onClick={() => setSelectedImageIndex(realIdx)}
+                      aria-label={caption}
+                      className="group block w-[340px] sm:w-[480px] h-[210px] sm:h-[270px] shrink-0 snap-start rounded-[12px] overflow-hidden bg-[var(--bg-card)] cursor-pointer"
+                    >
+                      <img
+                        src={imgSrc}
+                        alt={caption}
+                        loading="lazy"
+                        className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
-      {/* Fullscreen Image Lightbox Modal */}
+          {/* Footer */}
+          <footer className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto py-1 text-[14px] leading-[1.5] text-[var(--text-secondary)]">
+            <p>&copy; {new Date().getFullYear()} Shweta Pandya</p>
+          </footer>
+
+          {/* Mobile & Tablet Bottom Social Row */}
+          <div className="w-full max-w-[540px] mx-auto pt-2 min-[1200px]:hidden">
+            <ResumxSocialRow />
+          </div>
+        </main>
+      </div>
+
+      {/* Lightbox Modal */}
       {selectedImageIndex !== null && (
         <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Screen image viewer"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-md p-4 sm:p-8"
           onClick={handleCloseModal}
-          className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 lg:p-8"
         >
-          <div
-            className="w-full max-w-7xl mx-auto flex items-center justify-between text-white shrink-0 pb-3"
-            onClick={(e) => e.stopPropagation()}
+          <button
+            type="button"
+            onClick={handleCloseModal}
+            aria-label="Close lightbox"
+            className="absolute top-5 right-5 z-50 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
           >
-            <div className="flex items-center gap-3">
-              <span className="text-xs sm:text-sm text-white/60">
-                0{selectedImageIndex + 1} / 0{galleryImages.length}
-              </span>
-              <span className="text-white/40">•</span>
-              <p className="text-sm font-medium text-white">
-                {getImageCaption(
-                  project.id,
-                  galleryImages[selectedImageIndex],
-                  selectedImageIndex
-                )}
-              </p>
-            </div>
+            <X className="w-5 h-5" />
+          </button>
 
-            <button
-              onClick={handleCloseModal}
-              aria-label="Close viewer"
-              className="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white/10 hover:bg-white/25 text-white border border-white/20 transition-all cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-          </div>
-
-          <div
-            className="w-full flex-1 flex items-center justify-center relative min-h-0 py-2"
-            onClick={(e) => e.stopPropagation()}
-          >
-            {galleryImages.length > 1 && (
+          {galleryImages.length > 1 && (
+            <>
               <button
+                type="button"
                 onClick={handlePrevImage}
-                aria-label="Previous screen"
-                className="absolute left-2 sm:left-4 z-10 p-2.5 sm:p-3 bg-black/75 hover:bg-black text-white border border-white/20 rounded-xl transition-all cursor-pointer"
+                aria-label="Previous image"
+                className="absolute left-4 sm:left-8 top-1/2 -translate-y-1/2 z-50 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
               >
-                <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
+                <ChevronLeft className="w-5 h-5" />
               </button>
-            )}
-
-            <div className="relative max-w-full max-h-full flex items-center justify-center rounded-xl overflow-hidden border border-white/15 bg-black p-1">
-              <img
-                src={galleryImages[selectedImageIndex]}
-                alt={getImageCaption(
-                  project.id,
-                  galleryImages[selectedImageIndex],
-                  selectedImageIndex
-                )}
-                className="max-w-[92vw] max-h-[78vh] object-contain select-none"
-              />
-            </div>
-
-            {galleryImages.length > 1 && (
               <button
+                type="button"
                 onClick={handleNextImage}
-                aria-label="Next screen"
-                className="absolute right-2 sm:right-4 z-10 p-2.5 sm:p-3 bg-black/75 hover:bg-black text-white border border-white/20 rounded-xl transition-all cursor-pointer"
+                aria-label="Next image"
+                className="absolute right-4 sm:right-8 top-1/2 -translate-y-1/2 z-50 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer"
               >
-                <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
+                <ChevronRight className="w-5 h-5" />
               </button>
-            )}
-          </div>
+            </>
+          )}
 
           <div
-            className="w-full max-w-7xl mx-auto flex items-center justify-center text-white/50 text-xs shrink-0 pt-2"
+            className="relative max-w-5xl max-h-[85vh] flex flex-col items-center gap-3"
             onClick={(e) => e.stopPropagation()}
           >
-            <span>
-              Click outside or press ESC to close
-              {galleryImages.length > 1 ? " • Use arrow keys to navigate" : ""}
-            </span>
+            <img
+              src={galleryImages[selectedImageIndex]}
+              alt={getImageCaption(
+                project.id,
+                galleryImages[selectedImageIndex],
+                selectedImageIndex
+              )}
+              className="max-w-full max-h-[78vh] rounded-xl object-contain"
+            />
+            <p className="text-[13px] text-white/75">
+              {getImageCaption(
+                project.id,
+                galleryImages[selectedImageIndex],
+                selectedImageIndex
+              )}{" "}
+              ({selectedImageIndex + 1} / {galleryImages.length})
+            </p>
           </div>
         </div>
       )}
