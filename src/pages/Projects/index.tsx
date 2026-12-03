@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link, useNavigate, useSearchParams, useParams } from "react-router-dom";
 import { ArrowLeft, ArrowUpRight, Calendar, ExternalLink } from "lucide-react";
-import ResumxSidebar, { ResumxSocialRow } from "../../components/resumx/ResumxSidebar";
+import ResumxSidebar from "../../components/resumx/ResumxSidebar";
 import ThemeToggle from "../../components/common/ThemeToggle";
 import { figmaProjects, codingProjects } from "../../data/projects";
 import type { ProjectData } from "../../types";
@@ -180,11 +180,6 @@ export default function ProjectsPage() {
         <footer className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto py-1 text-[14px] leading-[1.5] text-[var(--text-secondary)]">
           <p>&copy; {new Date().getFullYear()} Shweta Pandya</p>
         </footer>
-
-        {/* Mobile & Tablet Bottom Social Row */}
-        <div className="w-full max-w-[540px] mx-auto pt-2 min-[1200px]:hidden">
-          <ResumxSocialRow />
-        </div>
       </main>
     </div>
   );

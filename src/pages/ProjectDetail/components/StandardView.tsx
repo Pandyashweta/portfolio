@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 import type { ProjectData } from "../../../types";
 import { getImageCaption } from "../utils/captions";
-import ResumxSidebar, { ResumxSocialRow } from "../../../components/resumx/ResumxSidebar";
+import ResumxSidebar from "../../../components/resumx/ResumxSidebar";
 import ThemeToggle from "../../../components/common/ThemeToggle";
 
 interface StandardViewProps {
@@ -133,9 +133,6 @@ export default function StandardView({ project }: StandardViewProps) {
             </div>
 
             <div className="flex flex-col gap-2">
-              <span className="text-[12px] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
-                {project.category}
-              </span>
               <h1 className="text-[22px] sm:text-[26px] font-medium leading-[1.3] tracking-[0.01em] text-[var(--text-primary)]">
                 {project.title}
               </h1>
@@ -336,11 +333,6 @@ export default function StandardView({ project }: StandardViewProps) {
           <footer className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto py-1 text-[14px] leading-[1.5] text-[var(--text-secondary)]">
             <p>&copy; {new Date().getFullYear()} Shweta Pandya</p>
           </footer>
-
-          {/* Mobile & Tablet Bottom Social Row */}
-          <div className="w-full max-w-[540px] mx-auto pt-2 min-[1200px]:hidden">
-            <ResumxSocialRow />
-          </div>
         </main>
       </div>
 

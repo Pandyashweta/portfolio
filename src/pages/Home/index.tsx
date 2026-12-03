@@ -1,21 +1,9 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
-import ResumxSidebar, {
-  ResumxSocialRow,
-  SOCIAL_LINKS,
-} from "../../components/resumx/ResumxSidebar";
+import ResumxSidebar from "../../components/resumx/ResumxSidebar";
 import ResumxProjectsCarousel from "../../components/resumx/ResumxProjectsCarousel";
 import ThemeToggle from "../../components/common/ThemeToggle";
 import { allProjects } from "../../data/projects";
-
-const CONTACT_ROWS = [
-  ...SOCIAL_LINKS.map((item) => ({
-    label: item.label,
-    value: item.display,
-    href: item.href,
-    external: item.external,
-  })),
-];
 
 export default function HomePage() {
   const { hash } = useLocation();
@@ -75,41 +63,10 @@ export default function HomePage() {
         {/* PROJECTS */}
         <ResumxProjectsCarousel projects={allProjects} />
 
-        {/* CONTACT (Excludes Phone, Meeting, Website, X per user) */}
-        <section
-          id="contact"
-          className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto flex flex-col gap-4 scroll-mt-10"
-        >
-          <h2 className="text-[12px] font-normal leading-[1.4] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
-            Contact
-          </h2>
-          <div className="flex flex-col">
-            {CONTACT_ROWS.map((row) => (
-              <a
-                key={row.label}
-                href={row.href}
-                target={row.external ? "_blank" : undefined}
-                rel={row.external ? "noreferrer" : undefined}
-                className="group grid grid-cols-[120px_1fr] sm:grid-cols-[160px_1fr] items-center py-2.5 border-b border-[var(--border-color)] text-[14px] min-[1200px]:text-[15px] leading-[1.5] transition-colors duration-300"
-              >
-                <span className="text-[var(--text-secondary)]">{row.label}</span>
-                <span className="text-[var(--text-primary)] group-hover:text-[var(--text-secondary)] group-hover:translate-x-1 transition-all duration-300">
-                  {row.value}
-                </span>
-              </a>
-            ))}
-          </div>
-        </section>
-
         {/* FOOTER */}
         <footer className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto py-1 text-[14px] leading-[1.5] text-[var(--text-secondary)]">
           <p>&copy; {new Date().getFullYear()} Shweta Pandya</p>
         </footer>
-
-        {/* Mobile & Tablet Bottom Social Row */}
-        <div className="w-full max-w-[520px] mx-auto pt-2 min-[1200px]:hidden">
-          <ResumxSocialRow />
-        </div>
       </main>
     </div>
   );

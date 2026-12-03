@@ -1,7 +1,9 @@
-import { useState } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { Calendar, User, Folder, ChevronLeft, ChevronRight } from "lucide-react";
 import type { ProjectData } from "../../types";
+
+const CARD_STEP_PX = 536; // 500px card width + 36px (gap-9)
 
 interface ResumxProjectsCarouselProps {
   projects: ProjectData[];
@@ -64,7 +66,32 @@ export default function ResumxProjectsCarousel({
   projects,
 }: ResumxProjectsCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [maxTranslate, setMaxTranslate] = useState(() =>
+    Math.max(0, projects.length * CARD_STEP_PX - 36 - 760)
+  );
+  const containerRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+
+  const updateBounds = useCallback(() => {
+    const container = containerRef.current;
+    const track = trackRef.current;
+    if (!container || !track) return;
+    setMaxTranslate(Math.max(0, track.scrollWidth - container.clientWidth));
+  }, []);
+
+  useEffect(() => {
+    updateBounds();
+    const container = containerRef.current;
+    if (!container || typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(updateBounds);
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [updateBounds, projects.length]);
+
   const maxIndex = Math.max(0, projects.length - 1);
+  const translateX = Math.min(activeIndex * CARD_STEP_PX, maxTranslate);
+  const isAtStart = translateX <= 0;
+  const isAtEnd = translateX >= maxTranslate;
 
   const handlePrev = () => setActiveIndex((prev) => Math.max(0, prev - 1));
   const handleNext = () => setActiveIndex((prev) => Math.min(maxIndex, prev + 1));
@@ -92,10 +119,11 @@ export default function ResumxProjectsCarousel({
       </div>
 
       {/* Desktop (>= 1200px): Horizontal Carousel aligned to left edge & bleeding right */}
-      <div className="hidden min-[1200px]:block relative w-full overflow-hidden">
+      <div ref={containerRef} className="hidden min-[1200px]:block relative w-full overflow-hidden">
         <div
+          ref={trackRef}
           className="flex gap-9 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
-          style={{ transform: `translateX(-${activeIndex * 536}px)` }}
+          style={{ transform: `translateX(-${translateX}px)` }}
         >
           {projects.map((project) => (
             <ProjectCard key={project.id} project={project} />
@@ -103,7 +131,7 @@ export default function ResumxProjectsCarousel({
         </div>
 
         {/* Left Edge Fade Mask when scrolled */}
-        {activeIndex > 0 && (
+        {!isAtStart && (
           <div
             aria-hidden="true"
             className="pointer-events-none absolute top-0 left-0 bottom-0 w-12 z-10"
@@ -113,17 +141,19 @@ export default function ResumxProjectsCarousel({
           />
         )}
 
-        {/* Right Edge Fade Mask */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 bottom-0 w-24 z-10"
-          style={{
-            background: "linear-gradient(270deg, var(--bg-primary) 0%, transparent 100%)",
-          }}
-        />
+        {/* Right Edge Fade Mask when more projects remain to the right */}
+        {!isAtEnd && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 right-0 bottom-0 w-24 z-10"
+            style={{
+              background: "linear-gradient(270deg, var(--bg-primary) 0%, transparent 100%)",
+            }}
+          />
+        )}
 
         {/* Floating Left / Right Carousel Controls */}
-        {activeIndex > 0 && (
+        {!isAtStart && (
           <button
             type="button"
             onClick={handlePrev}
@@ -134,7 +164,7 @@ export default function ResumxProjectsCarousel({
           </button>
         )}
 
-        {activeIndex < maxIndex && (
+        {!isAtEnd && (
           <button
             type="button"
             onClick={handleNext}
