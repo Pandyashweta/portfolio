@@ -6,25 +6,30 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "DM Sans", "Geist Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", "Geist Sans", -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
 :root {
-  /* Hanssen Dark Mode (Default) */
-  --bg-primary: #0e1011;
-  --bg-card: #181b1c;
-  --bg-card-hover: #212527;
-  --border-color: #262829;
-  --border-hover: #36393b;
+  /* Resumx Dark Mode (Default) */
+  --bg-primary: #0d0d0d;
+  --bg-card: #121212;
+  --bg-card-hover: #171717;
+  --bg-elevated: #1c1c1c;
+  --bg-dock: #1f1f1f;
+  --border-color: rgba(255, 255, 255, 0.05);
+  --border-hover: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.03);
+  --dock-inset: rgba(255, 255, 255, 0.08);
   --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.65);
-  --text-muted: rgba(255, 255, 255, 0.52);
+  --text-secondary: #7e7e7e;
+  --text-muted: #7e7e7e;
+  --verified-blue: #2e90fa;
   --selection-bg: #ffffff;
-  --selection-text: #0e1011;
-  --btn-bg: #181b1c;
-  --btn-hover: #24282a;
+  --selection-text: #0d0d0d;
+  --btn-bg: #121212;
+  --btn-hover: #1c1c1c;
   --btn-text: #ffffff;
-  --btn-border: #262829;
+  --btn-border: rgba(255, 255, 255, 0.05);
   --scar-color: #8b0021;
 
   /* Contrasting Footer Card (White in Dark Mode) */
@@ -38,31 +43,36 @@
 }
 
 .theme-white {
-  /* Hanssen Light Mode */
+  /* Resumx Light Mode */
   --bg-primary: #ffffff;
-  --bg-card: #f6f6f6;
-  --bg-card-hover: #ececec;
-  --border-color: #e8eded;
-  --border-hover: #d4d9d9;
-  --text-primary: #0e1011;
-  --text-secondary: rgba(14, 16, 17, 0.65);
-  --text-muted: rgba(14, 16, 17, 0.52);
-  --selection-bg: #0e1011;
+  --bg-card: #fcfcfc;
+  --bg-card-hover: #f7f7f7;
+  --bg-elevated: #f5f5f5;
+  --bg-dock: #ffffff;
+  --border-color: rgba(18, 18, 18, 0.07);
+  --border-hover: rgba(18, 18, 18, 0.16);
+  --border-subtle: rgba(18, 18, 18, 0.05);
+  --dock-inset: rgba(255, 255, 255, 0.8);
+  --text-primary: #292929;
+  --text-secondary: #7e7e7e;
+  --text-muted: #424242;
+  --verified-blue: #2e90fa;
+  --selection-bg: #292929;
   --selection-text: #ffffff;
-  --btn-bg: #f6f6f6;
-  --btn-hover: #ececec;
-  --btn-text: #0e1011;
-  --btn-border: #e8eded;
+  --btn-bg: #fcfcfc;
+  --btn-hover: #f7f7f7;
+  --btn-text: #292929;
+  --btn-border: rgba(18, 18, 18, 0.07);
   --scar-color: #990022;
 
   /* Contrasting Footer Card (Dark in Light Mode) */
-  --footer-bg: #0e1011;
+  --footer-bg: #0d0d0d;
   --footer-border: rgba(255, 255, 255, 0.1);
   --footer-text-primary: #ffffff;
   --footer-text-muted: rgba(255, 255, 255, 0.62);
   --footer-link-hover: #ffffff;
   --footer-pill-bg: #ffffff;
-  --footer-pill-text: #0e1011;
+  --footer-pill-text: #0d0d0d;
 }
 
 /* Signature Hanssen Concave Inverted Corner Fillets */
