@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Linkedin, Github, FileText } from "lucide-react";
+import { Mail, Linkedin, Github, FileText, Sparkles } from "lucide-react";
 import AnimatedEyes from "../common/AnimatedEyes";
 
 const TECHNICAL_SKILLS = [
@@ -23,7 +23,8 @@ export default function ResumxSidebar() {
       aria-label="Profile sidebar"
       className="w-full max-w-[540px] mx-auto px-4 py-10 sm:px-6 min-[1200px]:fixed min-[1200px]:top-0 min-[1200px]:left-0 min-[1200px]:w-[420px] min-[1200px]:max-w-[420px] min-[1200px]:h-screen min-[1200px]:p-0 min-[1200px]:z-20"
     >
-      <div className="flex flex-col gap-6 min-[1200px]:h-full min-[1200px]:overflow-y-auto min-[1200px]:px-10 min-[1200px]:pt-10 min-[1200px]:pb-10">
+      <div className="flex flex-col min-[1200px]:h-full min-[1200px]:overflow-y-auto min-[1200px]:px-10 min-[1200px]:py-10">
+        <div className="flex flex-col gap-6 min-[1200px]:my-auto">
         {/* Profile Header */}
         <div className="flex flex-col gap-3">
           <div className="w-[72px] h-[72px] rounded-full bg-[var(--bg-card)] border border-[var(--border-color)] flex items-center justify-center overflow-hidden p-2.5 shrink-0">
@@ -101,6 +102,16 @@ export default function ResumxSidebar() {
               />
               <span className="truncate">Resume</span>
             </Link>
+            <Link
+              to="/creative"
+              className="group flex items-center gap-3 text-[14px] min-[1200px]:text-[15px] leading-[1.5] text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition-colors duration-300"
+            >
+              <Sparkles
+                className="w-5 h-5 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors duration-300"
+                strokeWidth={1.6}
+              />
+              <span className="truncate">Creative</span>
+            </Link>
           </div>
         </section>
 
@@ -120,6 +131,7 @@ export default function ResumxSidebar() {
             ))}
           </div>
         </section>
+        </div>
       </div>
     </aside>
   );
