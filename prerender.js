@@ -47,14 +47,14 @@ async function runPrerender() {
       {
         url: '/creative',
         title: '404',
-        desc: '404 — Page not found.',
+        desc: '404 - Page not found.',
         type: 'website',
         includeInSitemap: false
       },
       {
         url: '/404',
         title: '404',
-        desc: '404 — Page not found.',
+        desc: '404 - Page not found.',
         type: 'website',
         includeInSitemap: false,
         outputFile: '404.html'

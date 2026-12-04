@@ -20,7 +20,10 @@ export function getImageCaption(projectId: string, src: string, idx: number): st
   // Developer Projects captions
   if (lowerSrc.includes("calendar-q-hero")) return "Hero & Overview";
   if (lowerSrc.includes("calendar-q-month")) return "Universal Month View";
+  if (lowerSrc.includes("flowstate-home")) return "Landing & Dashboard Preview";
   if (lowerSrc.includes("flowstate-workspace-signin")) return "Workspace Sign-In";
+  if (lowerSrc.includes("pyproject-home")) return "Home & Search";
+  if (lowerSrc.includes("n01-bot-home")) return "Hero & Engine Preview";
 
   return `Screen ${idx + 1}`;
 }
