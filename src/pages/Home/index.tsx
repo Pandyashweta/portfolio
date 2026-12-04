@@ -36,7 +36,7 @@ export default function HomePage() {
       {/* Right Main Column */}
       <main
         id="main-content"
-        className="w-full flex flex-col gap-10 px-4 pb-12 sm:px-6 min-[1200px]:px-12 min-[1200px]:pt-10 min-[1200px]:pb-10"
+        className="w-full min-[1200px]:min-h-screen flex flex-col min-[1200px]:justify-center gap-10 px-4 pb-12 sm:px-6 min-[1200px]:px-12 min-[1200px]:py-10"
       >
         {/* INTRO */}
         <section
