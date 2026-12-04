@@ -52,7 +52,7 @@ export default function ResumxSidebar() {
           </p>
         </section>
 
-        {/* CONTACT (Quick sidebar list — excludes Phone & Website per user) */}
+        {/* CONTACT (Quick sidebar list - excludes Phone & Website per user) */}
         <section className="flex flex-col gap-3">
           <h2 className="text-[12px] font-normal leading-[1.4] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
             Contact
