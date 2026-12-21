@@ -192,9 +192,9 @@ export default function StandardView({ project }: StandardViewProps) {
 
           {/* Hero Preview Image */}
           <section className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto">
-            <div className="relative rounded-[16px] p-1 border border-[var(--border-color)] bg-[var(--bg-card)]">
+            <div className="relative p-1 border border-[var(--border-color)] bg-[var(--bg-card)]">
               <div
-                className="relative w-full aspect-[16/10] rounded-[12px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+                className="relative w-full aspect-[16/10] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
                 style={{ boxShadow: "0px 4px 28px 0px rgba(0, 0, 0, 0.05)" }}
               >
                 <img
@@ -314,7 +314,7 @@ export default function StandardView({ project }: StandardViewProps) {
                       type="button"
                       onClick={() => setSelectedImageIndex(realIdx)}
                       aria-label={caption}
-                      className="group block w-[340px] sm:w-[480px] h-[210px] sm:h-[270px] shrink-0 snap-start rounded-[12px] overflow-hidden bg-[var(--bg-card)] cursor-pointer"
+                      className="group block w-[340px] sm:w-[480px] h-[210px] sm:h-[270px] shrink-0 snap-start overflow-hidden bg-[var(--bg-card)] cursor-pointer"
                     >
                       <img
                         src={imgSrc}
@@ -383,7 +383,7 @@ export default function StandardView({ project }: StandardViewProps) {
                 galleryImages[selectedImageIndex],
                 selectedImageIndex
               )}
-              className="max-w-full max-h-[78vh] rounded-xl object-contain"
+              className="max-w-full max-h-[78vh] object-contain"
             />
             <p className="text-[13px] text-white/75">
               {getImageCaption(
