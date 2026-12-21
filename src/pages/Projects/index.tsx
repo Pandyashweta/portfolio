@@ -36,11 +36,11 @@ export default function ProjectsPage() {
     return (
       <div
         key={project.id}
-        className="group flex flex-col rounded-[16px] p-1 border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] transition-all duration-300"
+        className="group flex flex-col p-1 border border-[var(--border-color)] hover:border-[var(--border-hover)] bg-[var(--bg-card)] hover:bg-[var(--bg-card-hover)] transition-all duration-300"
       >
         <Link
           to={`/projects/${project.id}`}
-          className="block w-full aspect-[16/10] rounded-[12px] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
+          className="block w-full aspect-[16/10] overflow-hidden border border-[var(--border-subtle)] bg-[var(--bg-elevated)]"
           style={{ boxShadow: "0px 4px 28px 0px rgba(0, 0, 0, 0.05)" }}
         >
           <img

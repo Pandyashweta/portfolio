@@ -36,26 +36,27 @@ export default function HomePage() {
       {/* Right Main Column */}
       <main
         id="main-content"
-        className="w-full min-[1200px]:min-h-screen flex flex-col min-[1200px]:justify-center gap-10 px-4 pb-12 sm:px-6 min-[1200px]:px-12 min-[1200px]:py-10"
+        className="w-full flex flex-col gap-10 px-4 pb-12 sm:px-6 min-[1200px]:px-12 min-[1200px]:pt-10 min-[1200px]:pb-10"
       >
-        {/* INTRO */}
+        {/* ABOUT ME */}
         <section
           id="intro"
           className="w-full max-w-[540px] min-[1200px]:max-w-[760px] mx-auto flex flex-col gap-3 scroll-mt-10"
         >
           <h2 className="text-[12px] font-normal leading-[1.4] tracking-[0.02em] uppercase text-[var(--text-secondary)]">
-            Intro
+            About Me
           </h2>
           <div className="flex flex-col gap-5 text-[14px] min-[1200px]:text-[15px] font-normal leading-[1.5] text-[var(--text-primary)]">
             <p>
-              Hi, I&apos;m Shweta. My experience spans web development, business operations, data
-              analysis, UI/UX design, backend technologies, and product database management.
+              Hi, I&apos;m Shweta. My background spans software development, web technologies,
+              backend development, database management, data analysis, and UI/UX design. I&apos;m
+              interested in cybersecurity, software engineering, system development, and emerging
+              technologies.
             </p>
             <p>
-              I&apos;m interested in cybersecurity, technology, research, and environmental
-              issues - combining analytical thinking, technical skills, and creativity to build
-              practical products. Outside of work, I&apos;m usually coding, learning something new,
-              sketching, editing videos, reading, or exploring whatever interests me that week.
+              I enjoy coding, building applications, exploring new technologies, solving technical
+              problems, and learning how systems work. Outside of work, I spend my time working on
+              projects, researching, sketching, and experimenting with creative and technical ideas.
             </p>
           </div>
         </section>
