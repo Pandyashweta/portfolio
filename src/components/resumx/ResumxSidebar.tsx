@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Linkedin, Github, FileText, Sparkles } from "lucide-react";
+import { Mail, Linkedin, Github, FileText } from "lucide-react";
 import AnimatedEyes from "../common/AnimatedEyes";
 import LeetCodeIcon from "../common/LeetCodeIcon";
 
@@ -114,16 +114,6 @@ export default function ResumxSidebar() {
                 strokeWidth={1.6}
               />
               <span className="truncate">Resume</span>
-            </Link>
-            <Link
-              to="/creative"
-              className="group flex items-center gap-3 text-[14px] min-[1200px]:text-[15px] leading-[1.5] text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition-colors duration-300"
-            >
-              <Sparkles
-                className="w-5 h-5 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors duration-300"
-                strokeWidth={1.6}
-              />
-              <span className="truncate">Creative</span>
             </Link>
           </div>
         </section>

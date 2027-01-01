@@ -45,13 +45,6 @@ async function runPrerender() {
         includeInSitemap: true
       },
       {
-        url: '/creative',
-        title: '404',
-        desc: '404 - Page not found.',
-        type: 'website',
-        includeInSitemap: false
-      },
-      {
         url: '/404',
         title: '404',
         desc: '404 - Page not found.',
