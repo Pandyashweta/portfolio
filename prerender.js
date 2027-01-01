@@ -101,6 +101,7 @@ async function runPrerender() {
               "sameAs": [
                 "https://www.linkedin.com/in/pandyashweta/",
                 "https://github.com/Pandyashweta",
+                "https://leetcode.com/u/pandyashweta/",
                 "https://www.figma.com/@pandyashweta"
               ],
               "knowsAbout": [

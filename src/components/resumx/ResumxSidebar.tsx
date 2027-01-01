@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Mail, Linkedin, Github, FileText, Sparkles } from "lucide-react";
 import AnimatedEyes from "../common/AnimatedEyes";
+import LeetCodeIcon from "../common/LeetCodeIcon";
 
 const TECHNICAL_SKILLS = [
   "JavaScript",
@@ -91,6 +92,18 @@ export default function ResumxSidebar() {
                 strokeWidth={1.6}
               />
               <span className="truncate">github.com/Pandyashweta</span>
+            </a>
+            <a
+              href="https://leetcode.com/u/pandyashweta/"
+              target="_blank"
+              rel="noreferrer"
+              className="group flex items-center gap-3 text-[14px] min-[1200px]:text-[15px] leading-[1.5] text-[var(--text-primary)] hover:text-[var(--text-secondary)] transition-colors duration-300"
+            >
+              <LeetCodeIcon
+                className="w-5 h-5 shrink-0 text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] transition-colors duration-300"
+                strokeWidth={1.6}
+              />
+              <span className="truncate">leetcode.com/u/pandyashweta</span>
             </a>
             <Link
               to="/resume"

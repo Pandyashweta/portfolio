@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Linkedin, Github, Figma, Sparkles, Mail } from "lucide-react";
+import LeetCodeIcon from "./LeetCodeIcon";
 
 const socialItems = [
   {
@@ -12,6 +13,12 @@ const socialItems = [
     label: "GitHub",
     href: "https://github.com/Pandyashweta",
     icon: Github,
+    external: true,
+  },
+  {
+    label: "LeetCode",
+    href: "https://leetcode.com/u/pandyashweta/",
+    icon: LeetCodeIcon,
     external: true,
   },
   {

@@ -119,6 +119,14 @@ export default function Footer() {
               GitHub
             </a>
             <a
+              href="https://leetcode.com/u/pandyashweta/"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--footer-text-muted)] hover:text-[var(--footer-link-hover)] transition-colors"
+            >
+              LeetCode
+            </a>
+            <a
               href="https://www.figma.com/@pandyashweta"
               target="_blank"
               rel="noreferrer"
